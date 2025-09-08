@@ -1,8 +1,11 @@
 package Evaluation2;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.Select;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
@@ -20,7 +23,7 @@ WebDriver driver;
 @AfterMethod
 public void teardown() {
 	if(driver!=null) {
-	//	driver.quit();
+		driver.quit();
 	}
 	
 }
@@ -38,6 +41,15 @@ public void Task1() {
 	@Test
 	public void Task2() {
 		driver.findElement(By.className("card-body")).click();
+		driver.findElement(By.xpath("//span[text()='Select Menu']")).click();
+		WebElement titleDropdown = driver.findElement(By.id("oldSelectMenu"));
+		Select select = new Select(titleDropdown);
+		select.selectByVisibleText("Yellow");
+		
+		
+		WebElement dynamicDropdown = driver.findElement(By.id("react-select-2-input"));
+		dynamicDropdown.sendKeys("Group 1, option 1");
+		dynamicDropdown.sendKeys(Keys.ENTER);
 		
 	}
 	
